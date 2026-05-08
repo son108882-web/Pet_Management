@@ -1,0 +1,44 @@
+<%- include('../layouts/header') %>
+
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-md mt-10">
+    <h2 class="text-2xl font-bold text-indigo-600 mb-6 flex items-center gap-2">
+        <span>📝</span> Chỉnh sửa: <%= pet.name %>
+    </h2>
+
+    <form action="/edit/<%= pet._id %>" method="POST" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Tên thú cưng</label>
+            <input type="text" name="name" value="<%= pet.name %>" required 
+                class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2">Ảnh thú cưng</label>
+            <input type="text" name="image" value="<%= pet.image %>" 
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Loài</label>
+            <input type="text" name="species" value="<%= pet.species %>" required
+                class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Lịch ăn uống</label>
+            <textarea name="feedingSchedule" rows="3" 
+                class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500"><%= pet.feedingSchedule %></textarea>
+        </div>
+
+        <div class="flex gap-4 pt-4">
+            <button type="submit" class="flex-1 bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition font-bold">
+                Lưu thay đổi
+            </button>
+            <a href="/" class="flex-1 text-center bg-gray-100 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-200 transition font-bold">
+                Hủy
+            </a>
+        </div>
+    </form>
+</div>
+
+<%- include('../layouts/footer') %>

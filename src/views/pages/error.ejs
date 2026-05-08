@@ -1,0 +1,58 @@
+<%- include('../layouts/header', { title: 'Đã có lỗi xảy ra' }) %>
+
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-lg w-full text-center bg-white p-10 rounded-3xl shadow-xl border border-gray-100">
+        <div class="mb-6">
+            <div class="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-red-100 text-red-600 mb-4">
+                <span class="text-5xl">⚠️</span>
+            </div>
+            <h1 class="text-7xl font-black text-gray-900 tracking-tight"><%= statusCode %></h1>
+            <h2 class="mt-2 text-2xl font-bold text-gray-800"><%= message %></h2>
+        </div>
+
+        <div class="space-y-4">
+            <% if (statusCode === 404) { %>
+                <p class="text-lg text-gray-600">
+                    Trang bạn tìm kiếm không tồn tại hoặc đã bị thay đổi đường dẫn.
+                </p>
+            <% } else if (statusCode === 500) { %>
+                <p class="text-lg text-gray-600">
+                    Hệ thống đang gặp một chút "trục trặc kỹ thuật". 
+                    Đội ngũ PetCare đang nhanh chóng khắc phục, bạn vui lòng quay lại sau nhé.
+                </p>
+            <% } else if (statusCode === 403) { %>
+                <p class="text-lg text-gray-600">
+                    Dừng lại chút nào! Bạn không có quyền hạn để vào khu vực này đâu.
+                </p>
+            <% } else { %>
+                <p class="text-lg text-gray-600">
+                    Đã xảy ra một lỗi không xác định. Đừng lo, hãy thử quay lại trang trước xem sao.
+                </p>
+            <% } %>
+        </div>
+
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="/" 
+                class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg transition duration-200">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                Về trang chủ
+            </a>
+            
+            <a href="javascript:history.back()" 
+                class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-base font-medium rounded-xl text-gray-700 bg-white hover:bg-gray-50 transition duration-200">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                Quay lại
+            </a>
+        </div>
+        
+        <p class="mt-8 text-xs text-gray-400 italic">
+            Mã lỗi: <%= statusCode %> - Phiên bản PetCare 1.0.0
+        </p>
+    </div>
+</div>
+
+<%- include('../layouts/footer') %>
